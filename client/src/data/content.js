@@ -104,6 +104,16 @@ export const translations = {
         email: "info@nexus-contracting.com",
         phone: "+963 968 626 158"
       },
+      methods: {
+        location: "Visit Us",
+        email: "Email Us",
+        phone: "Call Us"
+      },
+      hours: {
+        title: "Working Hours",
+        value: "Sun – Thu, 9:00 AM – 6:00 PM"
+      },
+      followUs: "Follow Us",
       success: "Message received. We will contact you soon.",
       error: "Could not send right now. Please try again later."
     },
@@ -216,6 +226,16 @@ export const translations = {
         email: "info@nexus-contracting.com",
         phone: "+963 968 626 158"
       },
+      methods: {
+        location: "زورونا",
+        email: "راسلونا",
+        phone: "اتصل بنا"
+      },
+      hours: {
+        title: "ساعات العمل",
+        value: "الأحد – الخميس، 9:00 ص – 6:00 م"
+      },
+      followUs: "تابعنا",
       success: "تم استلام الرسالة. سنتواصل معك قريبا.",
       error: "تعذر الإرسال الآن. يرجى المحاولة لاحقا."
     },

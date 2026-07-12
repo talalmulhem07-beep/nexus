@@ -534,6 +534,126 @@ address svg {
   color: var(--color-brand-accent);
 }
 
+.contact-intro {
+  margin: 0 auto 48px;
+  max-width: 720px;
+  text-align: center;
+}
+
+.contact-cards {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 44px;
+}
+
+.contact-card {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 38px 26px;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+  border-color: color-mix(in srgb, var(--color-brand-primary) 55%, transparent);
+  transform: translateY(-4px);
+}
+
+.contact-card-icon {
+  align-items: center;
+  background: color-mix(in srgb, var(--color-brand-primary) 15%, transparent);
+  border-radius: 50%;
+  color: var(--color-brand-primary);
+  display: inline-flex;
+  height: 62px;
+  justify-content: center;
+  margin-bottom: 8px;
+  width: 62px;
+}
+
+.contact-card-label {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+:root[dir="rtl"] .contact-card-label {
+  text-transform: none;
+}
+
+.contact-card-value {
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.contact-extra {
+  align-items: center;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  justify-content: space-between;
+  padding-top: 32px;
+}
+
+.contact-hours {
+  align-items: center;
+  color: var(--color-muted);
+  display: flex;
+  gap: 12px;
+}
+
+.contact-hours svg {
+  color: var(--color-brand-primary);
+  flex: 0 0 auto;
+}
+
+.contact-hours strong {
+  color: var(--color-text);
+  display: block;
+  font-size: var(--font-size-sm);
+}
+
+.contact-follow {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+}
+
+.contact-follow-label {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+:root[dir="rtl"] .contact-follow-label {
+  text-transform: none;
+}
+
+@media (max-width: 760px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-extra {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .site-footer {
   background: var(--color-brand-ink);
   color: #ffffff;

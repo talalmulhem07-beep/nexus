@@ -1,5 +1,4 @@
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import { useState } from "react";
+import { Clock, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { socialLinks } from "../data/content.js";
 import PageHeader from "../components/PageHeader.jsx";
 
@@ -9,137 +8,102 @@ const socialIcons = {
   linkedin: Linkedin
 };
 
-const initialForm = {
-  name: "",
-  email: "",
-  phone: "",
-  message: ""
-};
-
 function Contact({ onNavigate, translations }) {
   const t = translations.contact;
-  const [form, setForm] = useState(initialForm);
-  const [status, setStatus] = useState("idle");
 
-  const handleChange = (event) => {
-    setForm((current) => ({
-      ...current,
-      [event.target.name]: event.target.value
-    }));
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const subject = encodeURIComponent(`Project inquiry from ${form.name}`);
-    const body = encodeURIComponent(
-      [
-        `Name: ${form.name}`,
-        `Email: ${form.email}`,
-        `Phone: ${form.phone || "-"}`,
-        "",
-        form.message
-      ].join("\n")
-    );
-
-    window.location.href = `mailto:${t.info.email}?subject=${subject}&body=${body}`;
-    setForm(initialForm);
-    setStatus("success");
-  };
+  const methods = [
+    {
+      key: "location",
+      Icon: MapPin,
+      label: t.methods.location,
+      value: t.info.location,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        t.info.location
+      )}`,
+      external: true
+    },
+    {
+      key: "email",
+      Icon: Mail,
+      label: t.methods.email,
+      value: t.info.email,
+      href: `mailto:${t.info.email}`,
+      external: false
+    },
+    {
+      key: "phone",
+      Icon: Phone,
+      label: t.methods.phone,
+      value: t.info.phone,
+      href: `tel:${t.info.phone.replace(/\s+/g, "")}`,
+      external: false,
+      ltr: true
+    }
+  ];
 
   return (
     <>
       <PageHeader onNavigate={onNavigate} page="contact" translations={translations} />
-      <section className="content-section page-section">
-      <div className="section-inner contact-layout">
-        <div className="page-heading contact-copy">
-          <span className="eyebrow">{t.eyebrow}</span>
-          <h1>{t.title}</h1>
-          <p>{t.intro}</p>
-          <div className="contact-info">
-            <span>
-              <MapPin size={19} />
-              {t.info.location}
-            </span>
-            <span>
-              <Mail size={19} />
-              {t.info.email}
-            </span>
-            <span>
-              <Phone size={19} />
-              <span dir="ltr">{t.info.phone}</span>
-            </span>
+      <section className="content-section">
+        <div className="section-inner">
+          <div className="page-heading contact-intro">
+            <span className="eyebrow">{t.eyebrow}</span>
+            <h1>{t.title}</h1>
+            <p>{t.intro}</p>
           </div>
-          <div className="social-links contact-social-links">
-            {socialLinks.map((social) => {
-              const Icon = socialIcons[social.key];
-              return (
-                <a
-                  aria-label={social.label}
-                  href={social.url}
-                  key={social.key}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  title={social.label}
-                >
-                  <Icon size={19} />
-                </a>
-              );
-            })}
+
+          <div className="contact-cards">
+            {methods.map(({ key, Icon, label, value, href, external, ltr }) => (
+              <a
+                className="contact-card"
+                href={href}
+                key={key}
+                {...(external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                <span className="contact-card-icon">
+                  <Icon size={24} />
+                </span>
+                <span className="contact-card-label">{label}</span>
+                <span className="contact-card-value" {...(ltr ? { dir: "ltr" } : {})}>
+                  {value}
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <div className="contact-extra">
+            <div className="contact-hours">
+              <Clock size={19} />
+              <span>
+                <strong>{t.hours.title}</strong>
+                {t.hours.value}
+              </span>
+            </div>
+            <div className="contact-follow">
+              <span className="contact-follow-label">{t.followUs}</span>
+              <div className="social-links">
+                {socialLinks.map((social) => {
+                  const Icon = socialIcons[social.key];
+                  return (
+                    <a
+                      aria-label={social.label}
+                      href={social.url}
+                      key={social.key}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      title={social.label}
+                    >
+                      <Icon size={19} />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
-
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <label>
-            {t.labels.name}
-            <input
-              name="name"
-              onChange={handleChange}
-              placeholder={t.placeholders.name}
-              required
-              type="text"
-              value={form.name}
-            />
-          </label>
-          <label>
-            {t.labels.email}
-            <input
-              name="email"
-              onChange={handleChange}
-              placeholder={t.placeholders.email}
-              required
-              type="email"
-              value={form.email}
-            />
-          </label>
-          <label>
-            {t.labels.phone}
-            <input
-              name="phone"
-              onChange={handleChange}
-              placeholder={t.placeholders.phone}
-              type="tel"
-              value={form.phone}
-            />
-          </label>
-          <label>
-            {t.labels.message}
-            <textarea
-              name="message"
-              onChange={handleChange}
-              placeholder={t.placeholders.message}
-              required
-              rows="5"
-              value={form.message}
-            />
-          </label>
-          <button className="primary-button full-width" type="submit">
-            {translations.actions.send}
-          </button>
-          {status === "success" && <p className="form-status success">{t.success}</p>}
-          {status === "error" && <p className="form-status error">{t.error}</p>}
-        </form>
-      </div>
-    </section>
+      </section>
     </>
   );
 }
