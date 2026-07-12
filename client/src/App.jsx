@@ -15,9 +15,30 @@ const pages = {
   contact: Contact
 };
 
+const getDeviceLanguage = () => {
+  if (typeof navigator === "undefined") return "en";
+  const browserLang = navigator.language?.toLowerCase().split("-")[0];
+  return browserLang === "ar" ? "ar" : "en";
+};
+
+const getDeviceTheme = () => {
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+};
+
 function App() {
-  const [language, setLanguage] = useState("en");
-  const [theme, setTheme] = useState("light");
+  const [language, setLanguage] = useState(() => {
+    if (typeof window === "undefined") return "en";
+    const saved = localStorage.getItem("nexus-language");
+    return saved || getDeviceLanguage();
+  });
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === "undefined") return "light";
+    const saved = localStorage.getItem("nexus-theme");
+    return saved || getDeviceTheme();
+  });
   const [page, setPage] = useState("home");
   const t = translations[language];
   const CurrentPage = pages[page];
@@ -27,10 +48,15 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
+    localStorage.setItem("nexus-language", language);
     document.documentElement.lang = language;
     document.documentElement.dir = t.meta.dir;
+  }, [language, t.meta.dir]);
+
+  useEffect(() => {
+    localStorage.setItem("nexus-theme", theme);
     document.documentElement.dataset.theme = theme;
-  }, [language, theme, t.meta.dir]);
+  }, [theme]);
 
   const switchLanguage = () => {
     setLanguage((current) => (current === "en" ? "ar" : "en"));
