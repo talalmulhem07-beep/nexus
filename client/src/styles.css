@@ -805,7 +805,7 @@ address svg {
   will-change: opacity, transform;
 }
 
-.reveal-ready [data-reveal].is-visible {
+.reveal-ready [data-reveal][data-revealed] {
   opacity: 1;
   transform: none;
 }
