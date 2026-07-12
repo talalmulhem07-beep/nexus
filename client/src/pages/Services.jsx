@@ -1,12 +1,15 @@
 import { ClipboardList, Construction, Package, Route } from "lucide-react";
+import PageHeader from "../components/PageHeader.jsx";
 
 const serviceIcons = [Construction, Package, Route, ClipboardList];
 
-function Services({ translations }) {
+function Services({ onNavigate, translations }) {
   const t = translations.services;
 
   return (
-    <section className="content-section page-section">
+    <>
+      <PageHeader onNavigate={onNavigate} page="services" translations={translations} />
+      <section className="content-section page-section">
       <div className="section-inner">
         <div className="page-heading">
           <span className="eyebrow">{t.eyebrow}</span>
@@ -28,6 +31,7 @@ function Services({ translations }) {
         </div>
       </div>
     </section>
+    </>
   );
 }
 

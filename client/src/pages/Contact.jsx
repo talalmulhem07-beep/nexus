@@ -1,6 +1,7 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { socialLinks } from "../data/content.js";
+import PageHeader from "../components/PageHeader.jsx";
 
 const socialIcons = {
   facebook: Facebook,
@@ -15,7 +16,7 @@ const initialForm = {
   message: ""
 };
 
-function Contact({ translations }) {
+function Contact({ onNavigate, translations }) {
   const t = translations.contact;
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState("idle");
@@ -46,7 +47,9 @@ function Contact({ translations }) {
   };
 
   return (
-    <section className="content-section page-section">
+    <>
+      <PageHeader onNavigate={onNavigate} page="contact" translations={translations} />
+      <section className="content-section page-section">
       <div className="section-inner contact-layout">
         <div className="page-heading contact-copy">
           <span className="eyebrow">{t.eyebrow}</span>
@@ -137,6 +140,7 @@ function Contact({ translations }) {
         </form>
       </div>
     </section>
+    </>
   );
 }
 

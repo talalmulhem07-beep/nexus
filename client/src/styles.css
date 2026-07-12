@@ -281,6 +281,61 @@ p {
   min-height: calc(100svh - var(--header-height));
 }
 
+.page-header {
+  background: var(--color-brand-ink);
+  background-image:
+    radial-gradient(120% 140% at 50% -20%, color-mix(in srgb, var(--color-brand-primary) 22%, transparent) 0%, transparent 55%),
+    linear-gradient(180deg, #0e100e 0%, #0b0d0c 100%);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  color: #ffffff;
+  padding: clamp(44px, 7vw, 78px) 0;
+  text-align: center;
+}
+
+.page-header-title {
+  color: #ffffff;
+  font-size: var(--font-size-2xl);
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+
+.breadcrumb {
+  align-items: center;
+  display: flex;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  gap: 9px;
+  justify-content: center;
+}
+
+.breadcrumb-link {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #cfdad5;
+  display: inline-flex;
+  gap: 6px;
+  padding: 0;
+  transition: color 160ms ease;
+}
+
+.breadcrumb-link:hover {
+  color: var(--color-brand-primary);
+}
+
+.breadcrumb-separator {
+  color: rgb(255 255 255 / 0.35);
+  flex: 0 0 auto;
+}
+
+:root[dir="rtl"] .breadcrumb-separator {
+  transform: rotate(180deg);
+}
+
+.breadcrumb-current {
+  color: var(--color-brand-primary);
+}
+
 .split-layout,
 .contact-layout {
   display: grid;

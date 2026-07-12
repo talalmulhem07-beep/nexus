@@ -1,10 +1,13 @@
 import { ShieldCheck, Target, UsersRound } from "lucide-react";
+import PageHeader from "../components/PageHeader.jsx";
 
-function About({ translations }) {
+function About({ onNavigate, translations }) {
   const t = translations.about;
 
   return (
-    <section className="content-section page-section">
+    <>
+      <PageHeader onNavigate={onNavigate} page="about" translations={translations} />
+      <section className="content-section page-section">
       <div className="section-inner">
         <div className="page-heading">
           <span className="eyebrow">{t.eyebrow}</span>
@@ -30,6 +33,7 @@ function About({ translations }) {
         </div>
       </div>
     </section>
+    </>
   );
 }
 
