@@ -11,7 +11,7 @@ function Footer({ onNavigate, translations }) {
   return (
     <footer className="site-footer">
       <div className="footer-grid">
-        <div>
+        <div className="footer-brand-section">
           <div className="footer-brand">
             <img
               alt={translations.meta.company}
@@ -20,6 +20,22 @@ function Footer({ onNavigate, translations }) {
             />
           </div>
           <p>{translations.footer.text}</p>
+        </div>
+        <address className="footer-contact">
+          <span>
+            <MapPin size={17} />
+            {translations.contact.info.location}
+          </span>
+          <span>
+            <Mail size={17} />
+            {translations.contact.info.email}
+          </span>
+          <span>
+            <Phone size={17} />
+            <span dir="ltr">{translations.contact.info.phone}</span>
+          </span>
+        </address>
+        <div className="footer-socials">
           <div className="social-links">
             {socialLinks.map((social) => {
               const Icon = socialIcons[social.key];
@@ -38,27 +54,6 @@ function Footer({ onNavigate, translations }) {
             })}
           </div>
         </div>
-        <div className="footer-links">
-          {navItems.map((item) => (
-            <button key={item} type="button" onClick={() => onNavigate(item)}>
-              {translations.nav[item]}
-            </button>
-          ))}
-        </div>
-        <address>
-          <span>
-            <MapPin size={17} />
-            {translations.contact.info.location}
-          </span>
-          <span>
-            <Mail size={17} />
-            {translations.contact.info.email}
-          </span>
-          <span>
-            <Phone size={17} />
-            <span dir="ltr">{translations.contact.info.phone}</span>
-          </span>
-        </address>
       </div>
     </footer>
   );
