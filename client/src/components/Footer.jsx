@@ -56,7 +56,7 @@ function Footer({ onNavigate, translations }) {
           </span>
           <span>
             <Phone size={17} />
-            {translations.contact.info.phone}
+            <span dir="ltr">{translations.contact.info.phone}</span>
           </span>
         </address>
       </div>

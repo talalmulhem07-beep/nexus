@@ -63,7 +63,7 @@ function Contact({ translations }) {
             </span>
             <span>
               <Phone size={19} />
-              {t.info.phone}
+              <span dir="ltr">{t.info.phone}</span>
             </span>
           </div>
           <div className="social-links contact-social-links">
