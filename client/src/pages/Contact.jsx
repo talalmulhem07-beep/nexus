@@ -46,18 +46,20 @@ function Contact({ onNavigate, translations }) {
       <PageHeader onNavigate={onNavigate} page="contact" translations={translations} />
       <section className="content-section">
         <div className="section-inner">
-          <div className="page-heading contact-intro">
+          <div className="page-heading contact-intro" data-reveal>
             <span className="eyebrow">{t.eyebrow}</span>
             <h1>{t.title}</h1>
             <p>{t.intro}</p>
           </div>
 
           <div className="contact-cards">
-            {methods.map(({ key, Icon, label, value, href, external, ltr }) => (
+            {methods.map(({ key, Icon, label, value, href, external, ltr }, index) => (
               <a
                 className="contact-card"
                 href={href}
                 key={key}
+                data-reveal
+                style={{ transitionDelay: `${index * 90}ms` }}
                 {...(external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
@@ -73,7 +75,7 @@ function Contact({ onNavigate, translations }) {
             ))}
           </div>
 
-          <div className="contact-extra">
+          <div className="contact-extra" data-reveal>
             <div className="contact-hours">
               <Clock size={19} />
               <span>

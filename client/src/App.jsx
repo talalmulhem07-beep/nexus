@@ -7,6 +7,7 @@ import About from "./pages/About.jsx";
 import Services from "./pages/Services.jsx";
 import Contact from "./pages/Contact.jsx";
 import { translations } from "./data/content.js";
+import { useScrollReveal } from "./hooks/useScrollReveal.js";
 
 const pages = {
   home: Home,
@@ -42,6 +43,8 @@ function App() {
   const [page, setPage] = useState("home");
   const t = translations[language];
   const CurrentPage = pages[page];
+
+  useScrollReveal(page);
 
   const themeIcon = useMemo(() => {
     return theme === "dark" ? <Sun size={19} /> : <Moon size={19} />;
@@ -83,7 +86,9 @@ function App() {
         translations={t}
       />
       <main>
-        <CurrentPage onNavigate={navigate} translations={t} />
+        <div className="page-transition" key={page}>
+          <CurrentPage onNavigate={navigate} translations={t} />
+        </div>
       </main>
       <Footer onNavigate={navigate} translations={t} />
     </div>

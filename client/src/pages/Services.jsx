@@ -11,7 +11,7 @@ function Services({ onNavigate, translations }) {
       <PageHeader onNavigate={onNavigate} page="services" translations={translations} />
       <section className="content-section page-section">
       <div className="section-inner">
-        <div className="page-heading">
+        <div className="page-heading" data-reveal>
           <span className="eyebrow">{t.eyebrow}</span>
           <h1>{t.title}</h1>
           <p>{t.intro}</p>
@@ -21,7 +21,12 @@ function Services({ onNavigate, translations }) {
           {t.items.map((service, index) => {
             const Icon = serviceIcons[index];
             return (
-              <article className="service-card" key={service.title}>
+              <article
+                className="service-card"
+                key={service.title}
+                data-reveal
+                style={{ transitionDelay: `${index * 90}ms` }}
+              >
                 <Icon size={28} />
                 <h2>{service.title}</h2>
                 <p>{service.description}</p>

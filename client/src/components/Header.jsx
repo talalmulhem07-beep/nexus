@@ -1,5 +1,5 @@
 import { Languages, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { navItems } from "../data/content.js";
 
 function Header({
@@ -12,6 +12,14 @@ function Header({
   translations
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleNavigate = (page) => {
     onNavigate(page);
@@ -19,7 +27,7 @@ function Header({
   };
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <button
         className="brand-button"
         type="button"

@@ -4,8 +4,13 @@ function PageHeader({ onNavigate, page, translations }) {
   return (
     <div className="page-header">
       <div className="section-inner">
-        <h1 className="page-header-title">{translations.nav[page]}</h1>
-        <nav aria-label="Breadcrumb" className="breadcrumb">
+        <h1 className="page-header-title" data-reveal>{translations.nav[page]}</h1>
+        <nav
+          aria-label="Breadcrumb"
+          className="breadcrumb"
+          data-reveal
+          style={{ transitionDelay: "80ms" }}
+        >
           <button
             className="breadcrumb-link"
             type="button"
