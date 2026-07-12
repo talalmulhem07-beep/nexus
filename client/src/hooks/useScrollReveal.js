@@ -2,17 +2,23 @@ import { useEffect } from "react";
 
 // Reveals any element carrying a [data-reveal] attribute as it scrolls into
 // view. Re-scans whenever `dep` changes (e.g. on page navigation) so freshly
-// mounted content animates in too. Respects prefers-reduced-motion.
+// mounted content animates in too.
+//
+// Animations are a progressive enhancement: the `reveal-ready` class is only
+// present when the browser can genuinely support them (set in index.html before
+// paint). If it is absent, content is shown immediately with no animation, so
+// content can never be left invisible.
 export function useScrollReveal(dep) {
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
 
+    const root = document.documentElement;
     const elements = Array.from(document.querySelectorAll("[data-reveal]"));
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
-    if (reduceMotion || !("IntersectionObserver" in window)) {
+    if (
+      !root.classList.contains("reveal-ready") ||
+      !("IntersectionObserver" in window)
+    ) {
       elements.forEach((el) => el.classList.add("is-visible"));
       return undefined;
     }
@@ -34,6 +40,14 @@ export function useScrollReveal(dep) {
       observer.observe(el);
     });
 
-    return () => observer.disconnect();
+    // Safety net: never leave content hidden even if the observer misfires.
+    const safety = window.setTimeout(() => {
+      elements.forEach((el) => el.classList.add("is-visible"));
+    }, 3000);
+
+    return () => {
+      window.clearTimeout(safety);
+      observer.disconnect();
+    };
   }, [dep]);
 }

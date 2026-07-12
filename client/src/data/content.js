@@ -36,7 +36,54 @@ export const translations = {
         "Integrated contracting, procurement, and delivery planning",
         "Trusted supplier coordination for construction materials",
         "Operational reporting that keeps stakeholders aligned"
-      ]
+      ],
+      howItWorks: {
+        eyebrow: "How It Works",
+        title: "A simple path from idea to delivery.",
+        steps: [
+          {
+            title: "Get in Touch",
+            description:
+              "Call or message our team to start the conversation about your project."
+          },
+          {
+            title: "Share Your Vision",
+            description:
+              "Tell us your project scope, location, timeline, and any procurement needs."
+          },
+          {
+            title: "We Deliver",
+            description:
+              "We plan, source, and execute on site with dependable follow-through."
+          }
+        ]
+      },
+      faq: {
+        eyebrow: "FAQ",
+        title: "Frequently asked questions.",
+        items: [
+          {
+            q: "What services does Nexus provide?",
+            a: "We deliver general contracting, construction materials trading, infrastructure support, and project management under one roof."
+          },
+          {
+            q: "Which areas do you serve?",
+            a: "We are based in Damascus, Syria, and coordinate project execution and material supply across the region."
+          },
+          {
+            q: "How do I request a quote?",
+            a: "Contact us by phone or email with your project type, location, and timeline, and our team will respond with the next step."
+          },
+          {
+            q: "Do you handle both supply and execution?",
+            a: "Yes. Our model combines field execution with procurement and supplier coordination, so you manage fewer moving parts."
+          },
+          {
+            q: "How long does a typical project take?",
+            a: "Timelines depend on scope and site conditions. After reviewing your requirements we provide a clear schedule with milestones."
+          }
+        ]
+      }
     },
     about: {
       eyebrow: "About the company",
@@ -158,7 +205,52 @@ export const translations = {
         "تكامل بين المقاولات والتوريد وتخطيط التنفيذ",
         "تنسيق موثوق لموردي مواد البناء",
         "تقارير تشغيلية تبقي جميع الأطراف على وضوح"
-      ]
+      ],
+      howItWorks: {
+        eyebrow: "كيف نعمل",
+        title: "مسار بسيط من الفكرة إلى التنفيذ.",
+        steps: [
+          {
+            title: "تواصل معنا",
+            description: "اتصل بنا أو راسلنا لبدء الحديث حول مشروعك."
+          },
+          {
+            title: "شارك فكرتك",
+            description:
+              "أخبرنا عن نطاق مشروعك والموقع والجدول الزمني وأي احتياجات توريد."
+          },
+          {
+            title: "ننفذ لك",
+            description: "نخطط ونورّد وننفذ في الموقع بمتابعة موثوقة."
+          }
+        ]
+      },
+      faq: {
+        eyebrow: "الأسئلة الشائعة",
+        title: "أسئلة يتكرر طرحها.",
+        items: [
+          {
+            q: "ما هي الخدمات التي تقدمها نيكسوس؟",
+            a: "نقدم المقاولات العامة وتجارة مواد البناء ودعم البنية التحتية وإدارة المشاريع تحت سقف واحد."
+          },
+          {
+            q: "ما هي المناطق التي تخدمونها؟",
+            a: "مقرنا في دمشق، سوريا، وننسق تنفيذ المشاريع وتوريد المواد في المنطقة."
+          },
+          {
+            q: "كيف أطلب عرض سعر؟",
+            a: "تواصل معنا هاتفيًا أو عبر البريد الإلكتروني مع نوع المشروع والموقع والجدول الزمني، وسيرد فريقنا بالخطوة التالية."
+          },
+          {
+            q: "هل تتولون التوريد والتنفيذ معًا؟",
+            a: "نعم. يجمع نموذجنا بين التنفيذ الميداني والتوريد وتنسيق الموردين، لتقليل الأطراف التي تديرها."
+          },
+          {
+            q: "كم يستغرق المشروع عادة؟",
+            a: "تعتمد المدة على النطاق وظروف الموقع. بعد مراجعة متطلباتك نقدم جدولاً زمنياً واضحاً مع مراحل محددة."
+          }
+        ]
+      }
     },
     about: {
       eyebrow: "عن الشركة",

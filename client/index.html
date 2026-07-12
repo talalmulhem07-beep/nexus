@@ -17,6 +17,24 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles/theme.css" />
+    <script>
+      // Enable scroll-reveal animations only when the browser can genuinely
+      // support them. Runs before paint so content never flashes, and if the
+      // environment is unusual, content simply stays visible (no animation).
+      (function () {
+        try {
+          var viewportH = window.innerHeight || document.documentElement.clientHeight || 0;
+          var reduce =
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if ("IntersectionObserver" in window && viewportH > 0 && !reduce) {
+            document.documentElement.classList.add("reveal-ready");
+          }
+        } catch (e) {
+          /* leave content visible */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

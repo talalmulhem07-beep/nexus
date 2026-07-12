@@ -1,7 +1,22 @@
-import { ArrowRight, CheckCircle2, HardHat, PackageCheck } from "lucide-react";
+import { useState } from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  HardHat,
+  PackageCheck,
+  PhoneCall,
+  PencilRuler,
+  Truck
+} from "lucide-react";
+
+const stepIcons = [PhoneCall, PencilRuler, Truck];
 
 function Home({ onNavigate, translations }) {
   const t = translations.home;
+  const hw = t.howItWorks;
+  const faq = t.faq;
+  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <>
@@ -54,6 +69,72 @@ function Home({ onNavigate, translations }) {
                 <span>{item}</span>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="content-section how-section">
+        <div className="section-inner">
+          <div className="section-head" data-reveal>
+            <span className="eyebrow">{hw.eyebrow}</span>
+            <h2>{hw.title}</h2>
+          </div>
+          <div className="steps-grid">
+            {hw.steps.map((step, index) => {
+              const Icon = stepIcons[index];
+              return (
+                <div
+                  className="step-card"
+                  key={step.title}
+                  data-reveal
+                  style={{ transitionDelay: `${index * 110}ms` }}
+                >
+                  <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="step-icon">
+                    <Icon size={26} />
+                  </span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="content-section faq-section">
+        <div className="section-inner faq-inner">
+          <div className="section-head" data-reveal>
+            <span className="eyebrow">{faq.eyebrow}</span>
+            <h2>{faq.title}</h2>
+          </div>
+          <div className="faq-list">
+            {faq.items.map((item, index) => {
+              const open = openFaq === index;
+              return (
+                <div
+                  className={`faq-item ${open ? "is-open" : ""}`}
+                  key={item.q}
+                  data-reveal
+                  style={{ transitionDelay: `${index * 70}ms` }}
+                >
+                  <button
+                    aria-expanded={open}
+                    className="faq-question"
+                    type="button"
+                    onClick={() => setOpenFaq(open ? -1 : index)}
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown className="faq-chevron" size={20} />
+                  </button>
+                  <div className="faq-answer">
+                    <div>
+                      <p>{item.a}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
