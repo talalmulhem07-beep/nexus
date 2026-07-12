@@ -1,0 +1,37 @@
+import { ShieldCheck, Target, UsersRound } from "lucide-react";
+
+function About({ translations }) {
+  const t = translations.about;
+
+  return (
+    <section className="content-section page-section">
+      <div className="section-inner">
+        <div className="page-heading">
+          <span className="eyebrow">{t.eyebrow}</span>
+          <h1>{t.title}</h1>
+          <p>{t.intro}</p>
+        </div>
+
+        <div className="split-layout align-start">
+          <div className="mission-panel">
+            <Target size={28} />
+            <h2>{t.missionTitle}</h2>
+            <p>{t.mission}</p>
+          </div>
+          <div className="value-list">
+            <h2>{t.valuesTitle}</h2>
+            {t.values.map((value, index) => (
+              <div className="feature-row" key={value}>
+                {index % 2 === 0 ? <ShieldCheck size={22} /> : <UsersRound size={22} />}
+                <span>{value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default About;
+

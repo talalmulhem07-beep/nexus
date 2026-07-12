@@ -1,0 +1,14 @@
+{
+  "name": "nexus-contracting-trading",
+  "version": "1.0.0",
+  "private": true,
+  "description": "React website for a general contracting and trading company.",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "preview": "npm run preview -w client"
+  }
+}
