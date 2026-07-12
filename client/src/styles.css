@@ -482,7 +482,7 @@ address svg {
 .site-footer {
   background: var(--color-brand-ink);
   color: #ffffff;
-  padding: 42px 0;
+  padding: 42px 0 0 0;
 }
 
 .footer-grid {
@@ -542,6 +542,19 @@ address span {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.footer-copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 32px;
+  padding: 20px 0;
+}
+
+.footer-copyright p {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: #b8aea3;
 }
 
 address {

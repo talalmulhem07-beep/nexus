@@ -8,6 +8,8 @@ const socialIcons = {
 };
 
 function Footer({ onNavigate, translations }) {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="site-footer">
       <div className="footer-grid">
@@ -54,6 +56,9 @@ function Footer({ onNavigate, translations }) {
             })}
           </div>
         </div>
+      </div>
+      <div className="footer-copyright">
+        <p>© {currentYear} {translations.meta.company}. All rights reserved.</p>
       </div>
     </footer>
   );
