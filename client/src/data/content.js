@@ -102,7 +102,7 @@ export const translations = {
       info: {
         location: "Damascus, Syria",
         email: "info@nexus-contracting.com",
-        phone: "+963 000 000 000"
+        phone: "+963 968 626 158"
       },
       success: "Message received. We will contact you soon.",
       error: "Could not send right now. Please try again later."
@@ -214,7 +214,7 @@ export const translations = {
       info: {
         location: "دمشق، سوريا",
         email: "info@nexus-contracting.com",
-        phone: "+963 000 000 000"
+        phone: "+963 968 626 158"
       },
       success: "تم استلام الرسالة. سنتواصل معك قريبا.",
       error: "تعذر الإرسال الآن. يرجى المحاولة لاحقا."
@@ -241,6 +241,6 @@ export const socialLinks = [
   {
     key: "instagram",
     label: "Instagram",
-    url: "https://www.instagram.com/nexus.co3?igsh=NmljM2J2czQzcTV4&utm_source=qr"
+    url: "https://www.instagram.com/nexus.co3?utm_source=qr"
   }
 ];
