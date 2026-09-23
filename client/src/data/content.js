@@ -27,10 +27,13 @@ export const translations = {
       subtitle:
         "Reliable delivery for construction, infrastructure, procurement, and trading operations across demanding project environments.",
       stats: [
-        { value: "15+", label: "Years of field experience" },
-        { value: "120+", label: "Projects coordinated" },
-        { value: "24/7", label: "Site and supply support" }
+        { target: 15, suffix: "+", label: "Years of field experience" },
+        { target: 120, suffix: "+", label: "Projects coordinated" },
+        { target: 24, suffix: "/7", label: "Site and supply support" }
       ],
+      visitorCounter: {
+        label: "You are visitor number"
+      },
       highlightsTitle: "Built for complex work",
       highlights: [
         "Integrated contracting, procurement, and delivery planning",
@@ -148,8 +151,9 @@ export const translations = {
       },
       info: {
         location: "Damascus, Syria",
-        email: "info@nexus-contracting.com",
-        phone: "+963 968 626 158"
+        email: "info@nexus-co.org",
+        phone: "+963 968 626 158",
+        phones: ["+963 968 626 158", "+963 951 999 330"]
       },
       methods: {
         location: "Visit Us",
@@ -196,10 +200,13 @@ export const translations = {
       subtitle:
         "تنفيذ موثوق لأعمال البناء والبنية التحتية والتوريد والتجارة ضمن بيئات مشاريع تتطلب الدقة والانضباط.",
       stats: [
-        { value: "+15", label: "سنة خبرة ميدانية" },
-        { value: "+120", label: "مشروع تم تنسيقه" },
-        { value: "24/7", label: "دعم للموقع والتوريد" }
+        { target: 15, prefix: "+", label: "سنة خبرة ميدانية" },
+        { target: 120, prefix: "+", label: "مشروع تم تنسيقه" },
+        { target: 24, suffix: "/7", label: "دعم للموقع والتوريد" }
       ],
+      visitorCounter: {
+        label: "أنت الزائر رقم"
+      },
       highlightsTitle: "جاهزون للأعمال المعقدة",
       highlights: [
         "تكامل بين المقاولات والتوريد وتخطيط التنفيذ",
@@ -315,8 +322,9 @@ export const translations = {
       },
       info: {
         location: "دمشق، سوريا",
-        email: "info@nexus-contracting.com",
-        phone: "+963 968 626 158"
+        email: "info@nexus-co.org",
+        phone: "+963 968 626 158",
+        phones: ["+963 968 626 158", "+963 951 999 330"]
       },
       methods: {
         location: "زورونا",

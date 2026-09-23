@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -11,12 +11,137 @@ import {
 } from "lucide-react";
 
 const stepIcons = [PhoneCall, PencilRuler, Truck];
+const visitorNumberStorageKey = "nexus-homepage-visitor-number";
+const localVisitorCountStorageKey = "nexus-homepage-local-visitor-count";
+
+function getStoredVisitorNumber() {
+  try {
+    const savedNumber = Number.parseInt(
+      window.localStorage.getItem(visitorNumberStorageKey) || "0",
+      10
+    );
+
+    return Number.isFinite(savedNumber) && savedNumber > 0 ? savedNumber : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function saveVisitorNumber(visitorNumber) {
+  try {
+    window.localStorage.setItem(visitorNumberStorageKey, String(visitorNumber));
+  } catch {
+    // Local storage can be unavailable in private browsing or restricted modes.
+  }
+}
+
+function getLocalFallbackVisitorNumber() {
+  try {
+    const savedCount = Number.parseInt(
+      window.localStorage.getItem(localVisitorCountStorageKey) || "0",
+      10
+    );
+    const nextCount = Number.isFinite(savedCount) ? savedCount + 1 : 1;
+    window.localStorage.setItem(localVisitorCountStorageKey, String(nextCount));
+    return nextCount;
+  } catch {
+    return 1;
+  }
+}
+
+async function getNextVisitorNumber() {
+  const storedVisitorNumber = getStoredVisitorNumber();
+
+  if (storedVisitorNumber) {
+    return storedVisitorNumber;
+  }
+
+  try {
+    const response = await fetch("/.netlify/functions/visit-counter", {
+      method: "POST"
+    });
+
+    if (!response.ok) {
+      throw new Error("Visitor counter unavailable");
+    }
+
+    const data = await response.json();
+    const visitorNumber = Number(data.count);
+
+    if (Number.isFinite(visitorNumber) && visitorNumber > 0) {
+      saveVisitorNumber(visitorNumber);
+      return visitorNumber;
+    }
+  } catch {
+    const visitorNumber = getLocalFallbackVisitorNumber();
+    saveVisitorNumber(visitorNumber);
+    return visitorNumber;
+  }
+
+  return 1;
+}
+
+function AnimatedNumber({ prefix = "", suffix = "", target }) {
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    const shouldReduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (shouldReduceMotion) {
+      setValue(target);
+      return undefined;
+    }
+
+    let frameId = 0;
+    const duration = 1200;
+    const startedAt = performance.now();
+
+    const animate = (now) => {
+      const progress = Math.min((now - startedAt) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(target * easedProgress));
+
+      if (progress < 1) {
+        frameId = window.requestAnimationFrame(animate);
+      }
+    };
+
+    frameId = window.requestAnimationFrame(animate);
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [target]);
+
+  return (
+    <>
+      {prefix}
+      {value}
+      {suffix}
+    </>
+  );
+}
 
 function Home({ onNavigate, translations }) {
   const t = translations.home;
   const hw = t.howItWorks;
   const faq = t.faq;
   const [openFaq, setOpenFaq] = useState(0);
+  const [visitorNumber, setVisitorNumber] = useState(0);
+
+  useEffect(() => {
+    let isActive = true;
+
+    getNextVisitorNumber().then((nextVisitorNumber) => {
+      if (isActive) {
+        setVisitorNumber(nextVisitorNumber);
+      }
+    });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   return (
     <>
@@ -48,10 +173,26 @@ function Home({ onNavigate, translations }) {
               data-reveal
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <strong>{stat.value}</strong>
+              <strong>
+                <AnimatedNumber
+                  prefix={stat.prefix}
+                  suffix={stat.suffix}
+                  target={stat.target}
+                />
+              </strong>
               <span>{stat.label}</span>
             </div>
           ))}
+          <div
+            className="stat-item visitor-stat"
+            data-reveal
+            style={{ transitionDelay: `${t.stats.length * 100}ms` }}
+          >
+            <strong>
+              <AnimatedNumber prefix="#" target={visitorNumber} />
+            </strong>
+            <span>{t.visitorCounter.label}</span>
+          </div>
         </div>
       </section>
 

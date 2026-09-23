@@ -7,11 +7,13 @@ A React website for a general contracting and trading company with:
 - Light and dark modes
 - Central public theme variables for colors, fonts, and font sizes
 - Frontend-only contact form that opens the user's email app
+- Netlify Function visitor counter for deployed visitor numbers
 
 ## Project Structure
 
 ```text
 client/             React + Vite frontend
+netlify/functions/  Netlify serverless functions
 client/public/styles/theme.css
                     Public design variables for colors, fonts, and font sizes
 ```
@@ -55,4 +57,15 @@ The contact form now uses `mailto:` and does not require a backend. To change th
 ```text
 client/src/data/content.js
 ```
-# nexus
+
+## Visitor Counter
+
+The homepage visitor counter uses a Netlify Function with Netlify Blobs when deployed. During local development, it falls back to browser storage.
+
+Netlify settings:
+
+```text
+Build command: npm run build
+Publish directory: client/dist
+Functions directory: netlify/functions
+```

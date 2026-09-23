@@ -1,5 +1,5 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
-import { navItems, socialLinks } from "../data/content.js";
+import { socialLinks } from "../data/content.js";
 
 const socialIcons = {
   facebook: Facebook,
@@ -7,8 +7,11 @@ const socialIcons = {
   linkedin: Linkedin
 };
 
-function Footer({ onNavigate, translations }) {
+function Footer({ translations }) {
   const currentYear = new Date().getFullYear();
+  const phoneNumbers = translations.contact.info.phones || [
+    translations.contact.info.phone
+  ];
 
   return (
     <footer className="site-footer">
@@ -32,9 +35,15 @@ function Footer({ onNavigate, translations }) {
             <Mail size={17} />
             {translations.contact.info.email}
           </span>
-          <span>
+          <span className="phone-list">
             <Phone size={17} />
-            <span dir="ltr">{translations.contact.info.phone}</span>
+            <span dir="ltr">
+              {phoneNumbers.map((phone) => (
+                <a href={`tel:${phone.replace(/\s/g, "")}`} key={phone}>
+                  {phone}
+                </a>
+              ))}
+            </span>
           </span>
         </address>
         <div className="footer-socials">

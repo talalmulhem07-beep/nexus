@@ -10,6 +10,7 @@ const socialIcons = {
 
 function Contact({ onNavigate, translations }) {
   const t = translations.contact;
+  const phoneNumbers = t.info.phones || [t.info.phone];
 
   const methods = [
     {
@@ -34,7 +35,7 @@ function Contact({ onNavigate, translations }) {
       key: "phone",
       Icon: Phone,
       label: t.methods.phone,
-      value: t.info.phone,
+      value: phoneNumbers,
       href: `tel:${t.info.phone.replace(/\s+/g, "")}`,
       external: false,
       ltr: true
@@ -68,8 +69,13 @@ function Contact({ onNavigate, translations }) {
                   <Icon size={24} />
                 </span>
                 <span className="contact-card-label">{label}</span>
-                <span className="contact-card-value" {...(ltr ? { dir: "ltr" } : {})}>
-                  {value}
+                <span
+                  className={`contact-card-value ${Array.isArray(value) ? "phone-list" : ""}`}
+                  {...(ltr ? { dir: "ltr" } : {})}
+                >
+                  {Array.isArray(value)
+                    ? value.map((item) => <span key={item}>{item}</span>)
+                    : value}
                 </span>
               </a>
             ))}
